@@ -15,3 +15,11 @@ class AgentExecutionError(LabError):
 
 class ValidationError(LabError):
     """Raised when state or output validation fails."""
+
+
+class LLMServiceError(LabError):
+    """Raised when the LLM provider returns an error or is unreachable."""
+
+
+class WorkflowError(LabError):
+    """Raised when the multi-agent workflow encounters a non-recoverable error."""

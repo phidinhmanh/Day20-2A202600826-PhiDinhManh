@@ -1,11 +1,13 @@
 """LLM client abstraction.
 
-Production note: agents should depend on this interface instead of importing an SDK directly.
+Agents depend on this interface instead of importing an SDK directly.
 """
 
-from dataclasses import dataclass
+from __future__ import annotations
 
-from multi_agent_research_lab.core.errors import StudentTodoError
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -16,14 +18,21 @@ class LLMResponse:
     cost_usd: float | None = None
 
 
-class LLMClient:
-    """Provider-agnostic LLM client skeleton."""
+class LLMClient(ABC):
+    """Provider-agnostic LLM client interface."""
 
+    @abstractmethod
     def complete(self, system_prompt: str, user_prompt: str) -> LLMResponse:
-        """Return a model completion.
-
-        TODO(student): Connect OpenAI, Azure OpenAI, or another provider.
+        """Return a text completion.
         Keep retry, timeout, and token logging here rather than inside agents.
         """
 
-        raise StudentTodoError("TODO(student): implement LLMClient.complete")
+    @abstractmethod
+    def complete_structured(
+        self, system_prompt: str, user_prompt: str
+    ) -> dict[str, Any]:
+        """Return a structured (JSON) completion."""
+
+    @abstractmethod
+    def get_model_name(self) -> str:
+        """Return the model identifier (e.g. 'llama3.2', 'gpt-4o-mini')."""

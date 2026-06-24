@@ -17,6 +17,7 @@ class AgentName(StrEnum):
 class ResearchQuery(BaseModel):
     query: str = Field(..., min_length=5)
     max_sources: int = Field(default=5, ge=1, le=20)
+    max_iterations: int = Field(default=10, ge=3, le=30)
     audience: str = "technical learners"
 
 
